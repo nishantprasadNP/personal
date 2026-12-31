@@ -1,0 +1,56 @@
+{
+  "name": "upsc-2027",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "start": "tsx server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build && playwright test",
+    "test:worker": "vite build && vitest run --config vitest.worker.config.ts",
+    "test:cloud-e2e": "vite build && playwright test -c playwright.cloud.config.ts",
+    "papers:read": "caffeinate -i tsx scripts/read-papers.ts",
+    "cloud:dry-run": "caffeinate -i tsx scripts/cloud-import.ts",
+    "cloud:owner": "tsx scripts/cloud-owner.ts",
+    "cloud:google": "tsx scripts/cloud-google.ts",
+    "cloud:import": "caffeinate -i tsx scripts/cloud-import.ts --real --originals --live",
+    "book:import": "tsx scripts/book-import.ts",
+    "news:import": "tsx scripts/news-import.ts",
+    "bank:import": "caffeinate -i tsx scripts/bank-import.ts",
+    "cloud:pilot": "tsx scripts/cloud-pilot.ts",
+    "cloud:preview": "tsx scripts/cloud-preview.ts",
+    "cloud:check": "vite build && wrangler deploy --dry-run --outdir .wrangler/check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "jose": "6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
+    "tsx": "^4.23.16",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261207.1",
+    "@playwright/test": "1.65.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "4.172.1"
+  }
+}

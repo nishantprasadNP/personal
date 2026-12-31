@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+test-results-cloud/
+playwright-report/
+.DS_Store
+*.sqlite
+.wrangler/
+.dev.vars*
+*.sqlite-*
+UPSC_Bank/
+# Private study data and answers: laptop and Cloudflare only
+UPSC_PYQ_Adapter.zip
+pyq-adapter/quiz.json
+*.pem
+*.key
+.env*

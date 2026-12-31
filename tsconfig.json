@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noUnusedLocals": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": ["src", "server", "shared", "config", "tests", "worker", "cloud", "scripts", "vite.config.ts", "playwright.config.ts", "vitest.worker.config.ts", "playwright.cloud.config.ts"]
+}

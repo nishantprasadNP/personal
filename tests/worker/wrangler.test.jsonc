@@ -1,0 +1,10 @@
+// Tests only: local storage, a test clock and no real account.
+{
+  "name": "upsc-2027-test",
+  "main": "entry.ts",
+  "compatibility_date": "2026-12-15",
+  "send_metrics": false,
+  "assets": { "directory": "../../dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
+  "d1_databases": [{ "binding": "DB", "database_name": "test", "database_id": "test", "migrations_dir": "../../migrations" }],
+  "kv_namespaces": [{ "binding": "MATERIALS", "id": "test" }]
+}

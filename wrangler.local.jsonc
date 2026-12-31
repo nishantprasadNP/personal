@@ -1,0 +1,14 @@
+// Local preview only (npm run cloud:preview). Never deploy this file: its entry answers loopback names only.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "upsc-2027-local",
+  "main": "worker/local.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
+  "d1_databases": [{ "binding": "DB", "database_name": "upsc-2027-local", "database_id": "local-only", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "MATERIALS", "id": "local-only" }]
+}

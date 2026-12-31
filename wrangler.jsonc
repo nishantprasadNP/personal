@@ -1,0 +1,18 @@
+// Production (Workers Free). ACCESS_TEAM_DOMAIN, ACCESS_AUD and OWNER_EMAIL are set as secrets.
+// Without them the Worker refuses every request.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "upsc-2027",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
+  "d1_databases": [{ "binding": "DB", "database_name": "upsc-2027-db", "database_id": "ae89386c-f7d0-43b9-bb66-7504417e31b6", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "MATERIALS", "id": "49b328d4bf274e4c877b3e47a6c6c26b" }],
+  "ai": { "binding": "AI" },
+  // India time 00:00, 08:00 and 18:00, then 08:05, 08:15, 09:05 and 09:15 for a late briefing row. The free plan allows 5 per account.
+  "triggers": { "crons": ["30 18 * * *", "30 2 * * *", "30 12 * * *", "35,45 2,3 * * *"] }
+}

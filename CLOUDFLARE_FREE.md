@@ -1,0 +1,56 @@
+# UPSC 2027 · Move to Cloudflare Free
+
+> **Superseded on 28 December 2026 by `UPSC_CLOUDFLARE_MIGRATION.md`.** Step A is finished. Kept for reference.
+
+Place this file beside `CLAUDE.md`. Keep your original prompts, wireframes and project. Finish any running Phase 3 checks first. Use the following instruction for the next Claude Code session.
+
+```text
+Read @CLAUDE.md, @BUILD_STATUS.md, @CLOUDFLARE_FREE.md and the original prompts for the affected code. Implement only Step A of CLOUDFLARE_FREE.md, run the checks, update BUILD_STATUS.md and stop. Work locally with synthetic fixtures only. Do not deploy, create remote resources, upload real data, enable subscriptions or download models.
+```
+
+## Rules for every session
+
+You are maintaining my existing personal UPSC 2027 website. Use my original seven prompts for product behaviour and tests. This addendum updates the hosting, storage and AI choices for a private, single-user, Cloudflare Free deployment. Carry these decisions into the project instructions and build status so later phases preserve them.
+
+- Keep React, Vite, TypeScript, the four tabs, five subjects, 60-minute routine, original exam countdowns, simple English and the final revision month. Reuse the quiz, parser, reviewed question mappings and tests. Keep the old local setup usable until the new one passes.
+- Target ₹0. Use Workers Free, Static Assets, one D1 database, one KV namespace, Workers AI free-eligible models, Cron Triggers and Cloudflare Access Free. No R2 subscription, paid upgrade, paid model, prepaid credits, paid domain or third-party fallback. If a limit is reached, show the limitation. Never silently upgrade or retry in a loop.
+- The owner wants private Cloudflare hosting. Do not change live Cloudflare resources in a local-only step. Real uploads are a separate owner-authorised step. Never send source content to Claude, print private text or scans, or log prompts, identity tokens, answers, keys or paths. Test the UI with synthetic files. For real data checks report only counts, byte totals and pass/fail. No credentials in chat, source code, Git, browser bundles or public URLs.
+- Only the owner can access the app and data. Protect every deployment and preview URL or disable unused ones. Keep private material out of static assets. Validate access server-side before reading private data, fail closed if identity is missing, and reject unauthorised writes. Use same-origin requests and no-store for private responses. A local test identity must never work in production.
+- Keep the original source material separate from daily activity. No permanent attempt history. Avoid copies of full OCR dumps, page-image libraries or audio and video files. No extra agent framework or background server.
+
+## Step A · Move the working quiz and progress to a local Cloudflare preview
+
+This is the next implementation task. Do not rerun Phase 3 from scratch.
+
+1. Inspect the current project, Phase 3 handoff, API contracts and tests. Record the baseline. Identify dependencies on Express, the filesystem, native canvas, Tesseract, better-sqlite3 and localhost. Preserve unrelated changes. Keep heavy processing in the existing import tool. Keep Node-only imports out of the Worker and browser bundles.
+2. Serve the existing Vite build through Worker Static Assets. Reuse the existing API paths. Port the smallest needed handlers to a TypeScript Worker. Use local Wrangler bindings for D1 and KV. Use the current package manager and test runner. Avoid remote bindings, real AI calls and real account changes. Use synthetic sample data exclusively in tests or an isolated local preview.
+3. Store the current IST day, aggregate totals, active quiz state and a versioned source manifest in D1. Use prepared SQL, conditional writes and atomic batches where needed. Preserve attempts, scored counts, correct, shown, active days and timer fields already supported. Do not treat a bulk insert of prior totals as a new attempt. Verify duplicate submissions, two tabs and a stale request cannot double-count.
+4. Add a local, dry-run import path built around the existing Phase 3 parser. Produce compact source metadata and private source pieces in memory or a disposable test folder. Keep reviewed scans readable. Serve individual question crops or similarly small source fragments for practice. Preserve the real question and hide the key before submission. Preserve the Phase 3 coverage of supplied 2016–2026 material, including the review status of uncertain items. Never send a complete answer table to the client. Retain access to the original source scans for review without downloading a full compilation per question.
+5. Use KV for infrequently changed source assets. If storing the two original PDFs, split each separately into binary pieces of at most 8 MiB. Avoid base64. Record sequence, total bytes and checksum in a private manifest. Version the keys and verify the full set before activating it in D1. A missing piece must leave the previous source usable. Do not use KV for scores or live state. Check projected storage including all extracts and any older versions before import. Refuse an import that would exceed the free limits. If full PDFs plus derivatives will not fit, report sizes and offer an extracts-only option. Never discard originals silently.
+6. Preserve the verified quiz order within the existing pool. Ten Prelims MCQs daily, previously unseen first, with Mains for notes and review. Count only deliberately opened questions. A pending or conflicting key cannot contribute to scored accuracy. No model may infer answer letters. Establish the actual verified count from the Phase 3 handoff. The previous 78 verified items are a regression baseline, not proof of coverage for other years.
+7. Run local typecheck, build, unit and browser checks plus Wrangler local tests. Include the existing adapter checks where they can run on fixtures. Avoid triggering the full real-paper pipeline during Step A. Simulate a 10-question day, a partial day, a double submit, midnight IST, a restart, missing source, bad checksum, unauthorised request and quota failure. Use a temporary database. Verify public output contains no private PDFs, answers, fixtures or credentials. Confirm the Worker runs with Ollama and the local Express server stopped.
+8. Report changed files, migration and rollback steps, exact local preview commands, test evidence, unresolved dependencies, and what still requires live testing. Update BUILD_STATUS.md and stop. No deployment or real transfer in Step A.
+
+## Step B · Private deployment and import
+
+Use in a later, explicitly authorised session after Step A passes. Keep the old app and a verified backup until cutover succeeds.
+
+- Confirm Workers Free and the remaining account quotas. Prepare D1 and KV bindings. Deploy an empty or synthetic version on workers.dev. Set up Access Free for only the owner's email. Protect production and previews. Test a signed-out browser and an unauthorised identity against the site and API. Verify the owner can enter. Stop before real uploads if private access cannot be confirmed.
+- Run an owner-operated one-time import. Use the existing OCR processor for new scans once per source, reusing any verified results. This is an import tool only. After import, daily operations must not rely on an active laptop. Transfer the approved private data directly to the owner's Cloudflare resources. Use private, versioned source assets for fixed material. Do not store a history of which questions were shown. Check actual storage, counts, byte totals, integrity and available limits before switching the active source version. Preserve live totals and the current day once. Avoid simultaneous edits on the old and new apps during cutover.
+- Test from a phone with the Mac server stopped. Confirm working scans, quiz, resume and progress. Test a scheduled update while the Mac is asleep. Keep a separate backup of the originals. A local preview alone cannot verify live CPU limits, Access or scheduling.
+
+## Steps C–F · Resume the original prompts one at a time
+
+**C · Phase 4** — Read `prompts/04-notes.md`. Use D1 full-text search over authorised book passages and a free-eligible Workers AI model via the server binding. No local Ollama, remote Ollama or new model downloads. Pass only a few matching excerpts to the model. Require actual PYQ references, book edition, page and supporting text for every claim. Preserve pre-answer hiding. If books are absent, keep the honest waiting state. Use synthetic evidence for tests. If AI fails, keep source lookup usable.
+
+**D · Phase 5** — Read `prompts/05-progress.md`. Finish the timer and active days. At 00:00 IST use the UTC cron expression `30 18 * * *` and reconcile before requests if a trigger was delayed. Prepare the next ten once, discard yesterday's daily activity and retain aggregates. In a test with three opened, two attempted, two scored and one correct, the next day starts at the fourth with 50% cumulative accuracy. D1 Free has seven days of recovery history. Explain that deleting live rows does not immediately purge provider backups. If immediate destruction of answer history is required, keep individual choices in session memory and explain the impact on reloads before enabling that change.
+
+**E · Phase 6** — Read `prompts/06-news.md`. At 08:00 IST use `30 2 * * *` UTC. Use permitted Vision IAS input only, date and cite the source and guard against double runs. If the source is unavailable, show a dated previous edition or manual import. Never label old news as today's. Generate one short discussion script and use the existing two-speaker SVG and browser speech plan. Keep text available without voices. Enforce the shared free AI budget for both notes and current affairs. Use a small real pilot to measure usage and CPU before enabling unattended jobs.
+
+**F · Phase 7** — Read `prompts/07-release.md`. Run the existing regression and real-device checks. Report live quota measurements, privacy checks, actual source coverage and any skipped work. Distinguish simulated and real overnight tests. Never remove the original files or uninstall software as part of migration.
+
+## Capacity facts to recheck before live use
+
+As checked on 28 December 2026, the two supplied PDFs total 242,050,732 bytes and need 29 pieces of at most 8 MiB each. This excludes new books, extracts, indexes, duplicate versions and other account usage. Workers Free allows 10 ms CPU per request and per scheduled invocation. Keep heavy OCR outside the Worker. KV Free allows 1 GB per account, 25 MiB per value and 1,000 writes to different keys daily. D1 Free allows 500 MB per database. Workers AI provides 10,000 neurons daily across eligible models. Monitor actual usage. Access to one service does not establish eligibility for another.
+
+[Workers limits](https://developers.cloudflare.com/workers/platform/limits/) · [Access for workers.dev](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) · [KV limits](https://developers.cloudflare.com/kv/platform/limits/) · [D1 limits](https://developers.cloudflare.com/d1/platform/limits/) · [AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Cron schedules](https://developers.cloudflare.com/workers/configuration/cron-triggers/)

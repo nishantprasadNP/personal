@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPSC 2027 · Local practice</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f6f7f3;color:#153e3b;margin:0}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-weight:750;margin-bottom:18px}small{color:#4b6966;font-weight:500}section{background:white;border:1px solid #d9e0db;border-radius:16px;padding:clamp(16px,4vw,28px)}
+h1{font-size:clamp(22px,4vw,29px);margin:0 0 5px;line-height:1.2}p{margin:8px 0 16px}img{display:block;max-width:100%;width:425px;margin:20px auto}
+button{font:inherit;font-weight:650;background:#006e61;color:white;border:none;cursor:pointer;border-radius:9px;padding:11px 16px}
+button:disabled{cursor:default;opacity:.65}button:hover:enabled{background:#104441;color:white}
+#buttons button{flex:1;background:#e2f1ea;color:#075b50;border:1px solid #bcd7cc}
+#buttons .right{background:#006b55;color:white;opacity:1}#buttons .wrong{background:#fde6db;color:#7e2e14;opacity:1}
+#buttons button:focus-visible,#next:focus-visible{outline:3px solid #975400;outline-offset:3px}
+[hidden]{display:none!important}#feedback{margin-top:15px;padding:14px;background:#f2f6f4;border-radius:9px}#feedback p{margin:6px 0}
+#next{margin-top:14px;width:100%}#counter{white-space:nowrap;color:#0a6b5c;font-weight:bold}
+details{margin-top:16px;background:#fff;border:1px solid #d9e0db;border-radius:16px;padding:18px}
+summary{cursor:pointer;font-weight:700}select{font:inherit;width:100%;min-width:0;padding:10px;border:1px solid #bcd7cc;background:white;border-radius:8px;color:#153e3b}
+#refs{margin:10px 0}#viewer{overflow:auto;max-height:80vh}#refimg{width:100%;cursor:zoom-in;margin:8px 0}#refimg.big{max-width:none;width:auto;cursor:zoom-out}#refstatus{margin:12px 0 0}#go{width:100%}
+</style>
+<main>
+<header>UPSC 2027 <small>Local preview · Progress is temporary</small></header>
+<section>
+<div class="row"><h1 id="title">Question Paper Notes</h1><span id="counter">10 MCQs</span></div>
+<small id="meta">Prelims GS I · 2025 · Series A</small>
+<p id="status" role="status">Try ten questions from your PDFs. Choose an option to see the official answer.</p>
+<img hidden id="scan" alt="Original UPSC question and four printed options">
+<div id="buttons" class="row" hidden></div>
+<div id="feedback" role="status" hidden><strong id="verdict"></strong><p id="topic"></p><small>UPSC answer key · 2025 GS I · Series A · Page 1</small></div>
+<button id="next">Start practice</button>
+</section>
+<details id="browse">
+<summary>Browse source scans</summary>
+<p><small>Reference only · These scans do not affect your score. Full pages can include other subjects or rough work. Unmarked clips have no confirmed year.</small></p>
+<div class="row">
+<select aria-label="Source" id="source"></select>
+<select aria-label="Stage" id="stage"><option>Prelims</option><option>Mains</option></select>
+<select aria-label="Year" id="year"></select>
+</div>
+<select id="refs" aria-label="Scan"></select>
+<button id="go">View scan</button>
+<p id="refstatus" role="status"></p>
+<div id="viewer"><img id="refimg" alt="Original PDF reference" hidden></div>
+</details>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let q
+let schedule
+async function call(data) {
+  const r=await fetch('/quiz',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  const result=await r.json()
+  if(!r.ok) throw new Error(result.error || 'Refresh to try again.')
+  return result
+}
+function fail(e){ $('status').textContent=e.message; $('next').hidden=false; $('next').disabled=false; $('next').textContent='Resume' }
+async function answer(choice) {
+  const buttons=[...$('buttons').children]
+  buttons.forEach(el=>el.disabled=true)
+  try {
+    const r=await call({action:'answer',date:q.date,slot:q.slot,choice})
+    for(const el of buttons) {
+      if(el.textContent===r.answer) el.className='right'
+      else if(el.textContent===choice) el.className='wrong'
+    }
+    $('verdict').textContent=(r.correct?'Correct':'Incorrect')+' · Official answer '+r.answer
+    $('topic').textContent=r.topic+' — '+r.focus
+    $('feedback').hidden=false
+    $('next').textContent=q.slot===9?'See score':'Next question'
+    $('next').hidden=false
+    $('next').focus()
+  } catch(e){fail(e)}
+}
+$('next').onclick=async()=>{
+  $('next').disabled=true
+  for(const id of ['buttons','feedback','scan']) $(id).hidden=true
+  $('scan').removeAttribute('src')
+  $('status').textContent='Loading from your PDF…'
+  try {
+    q=await call({action:'show'})
+    $('next').hidden=true
+    $('next').disabled=false
+    if(q.done){
+      $('counter').textContent=q.correct+' / 10'
+      $('title').textContent='Practice complete'
+      $('meta').textContent='2025 · Prelims GS I'
+      $('status').textContent='Your preview score is separate from My Progress.'
+      return
+    }
+    const i=q.item
+    $('counter').textContent=(q.slot+1)+' / 10'
+    $('title').textContent=i.subject
+    $('meta').textContent='2025 · GS I · Set A · Q'+i.number+' · '+(i.source==='geo'?'Geography':'Topicwise')+' PDF p. '+i.page
+    $('status').textContent=''
+    $('scan').src='data:image/png;base64,'+q.image
+    $('scan').hidden=false
+    $('buttons').replaceChildren()
+    for(const letter of ['A','B','C','D']){
+      const el=document.createElement('button')
+      el.textContent=letter; el.onclick=()=>answer(letter)
+      $('buttons').appendChild(el)
+    }
+    $('buttons').hidden=false
+    window.scrollTo(0,0)
+    clearTimeout(schedule)
+    schedule=setTimeout(()=>location.reload(),Math.max(50,Date.parse(q.date+'T00:00:00+05:30')+86400000-Date.now()+100))
+  } catch(e){fail(e)}
+}
+let refs=[]
+function clearReference(){
+  $('refimg').hidden=true
+  $('refimg').removeAttribute('src')
+  $('refimg').className=''
+  $('refstatus').textContent=''
+}
+function listScans(){
+  clearReference()
+  const options=refs.filter(r=>r.source===$('source').value && r.stage===$('stage').value && (!$('year').value || String(r.year)===$('year').value))
+  $('refs').replaceChildren(...options.map(r=>new Option(r.source==='geo'
+    ?'Clip '+(r.index+1)+' · PDF p. '+r.page+(r.number?' · 2025 Q'+r.number:'')
+    :r.year+' · '+r.paper+' · Original p. '+r.originalPage+' · PDF p. '+r.page,r.index)))
+  $('go').disabled=!options.length
+  $('refstatus').textContent=options.length+' available'
+}
+function listYears(){
+  const filtered=refs.filter(r=>r.source===$('source').value && r.stage===$('stage').value)
+  const years=[...new Set(filtered.map(r=>String(r.year)))].sort()
+  $('year').replaceChildren(new Option('All years',''),...years.map(y=>new Option(y==='null'?'Unknown':y,y)))
+  listScans()
+}
+$('browse').ontoggle=async()=>{
+  if(!$('browse').open) {clearReference();return}
+  if(refs.length) return
+  try{
+    refs=await call({action:'references'})
+    const sources=[...new Set(refs.map(r=>r.source))]
+    $('source').replaceChildren(...sources.map(k=>new Option(k==='geo'?'Geography':'Topicwise',k)))
+    listYears()
+  }catch(e){$('refstatus').textContent=e.message}
+}
+$('source').onchange=$('stage').onchange=listYears
+$('year').onchange=listScans
+$('refs').onchange=clearReference
+$('refimg').onclick=()=>$('refimg').classList.toggle('big')
+$('go').onclick=async()=>{
+  clearReference()
+  const id=$('refs').value
+  if(!id) return
+  $('go').disabled=true
+  $('refstatus').textContent='Loading scan…'
+  try{
+    const r=await call({action:'reference',index:Number(id)})
+    if(id!==$('refs').value || !$('browse').open) return
+    $('refimg').src='data:image/png;base64,'+r.image
+    $('refimg').hidden=false
+    $('refstatus').textContent='Tap the scan to zoom.'
+  }catch(e){$('refstatus').textContent=e.message}
+  finally{$('go').disabled=!$('refs').options.length}
+}
+</script>
+</html>
